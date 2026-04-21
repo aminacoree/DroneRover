@@ -1,0 +1,137 @@
+<?xml version="1.0" ?>
+<robot name="akiya" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<link name="base_link">
+  <inertial>
+    <origin xyz="2.675866526707874e-10 0.030416426207842615 -3.068858364221374e-05" rpy="0 0 0"/>
+    <mass value="0.22340515969100533"/>
+    <inertia ixx="0.002631" iyy="0.00518" izz="0.00266" ixy="0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="../meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="../meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Component5_1">
+  <inertial>
+    <origin xyz="-1.8276490046376104e-07 -0.003827208969158516 -1.5042530504549845e-07" rpy="0 0 0"/>
+    <mass value="0.036953817182162965"/>
+    <inertia ixx="7.9e-05" iyy="0.000172" izz="9.4e-05" ixy="-0.0" iyz="-0.0" ixz="8.5e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.158901 -0.08015 -0.158912" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="../meshes/Component5_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.158901 -0.08015 -0.158912" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="../meshes/Component5_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Component4_1">
+  <inertial>
+    <origin xyz="1.5042530382425312e-07 -0.0037271998417512525 -1.8276490157398406e-07" rpy="0 0 0"/>
+    <mass value="0.036953817182162896"/>
+    <inertia ixx="9.4e-05" iyy="0.000172" izz="7.9e-05" ixy="0.0" iyz="-0.0" ixz="-8.5e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.158912 -0.08015 -0.158901" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="../meshes/Component4_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.158912 -0.08015 -0.158901" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="../meshes/Component4_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Component3_1">
+  <inertial>
+    <origin xyz="1.8276490196256212e-07 -0.003727195278047643 1.5042530340791949e-07" rpy="0 0 0"/>
+    <mass value="0.036953817182162556"/>
+    <inertia ixx="7.9e-05" iyy="0.000172" izz="9.4e-05" ixy="0.0" iyz="0.0" ixz="8.5e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.158901 -0.08015 0.158912" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="../meshes/Component3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.158901 -0.08015 0.158912" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="../meshes/Component3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Component2_1">
+  <inertial>
+    <origin xyz="-1.504253027140301e-07 -0.0038271952780476737 1.8276490287849612e-07" rpy="0 0 0"/>
+    <mass value="0.03695381718216284"/>
+    <inertia ixx="9.4e-05" iyy="0.000172" izz="7.9e-05" ixy="-0.0" iyz="0.0" ixz="-8.5e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.158912 -0.08015 0.158901" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="../meshes/Component2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.158912 -0.08015 0.158901" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="../meshes/Component2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="Revolute_1" type="continuous">
+  <origin xyz="0.158901 0.08015 0.158912" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="Component5_1"/>
+  <axis xyz="-0.0 1.0 -0.0"/>
+</joint>
+
+<joint name="Revolute_2" type="continuous">
+  <origin xyz="-0.158912 0.08015 0.158901" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="Component4_1"/>
+  <axis xyz="0.0 1.0 -0.0"/>
+</joint>
+
+<joint name="Revolute_3" type="continuous">
+  <origin xyz="-0.158901 0.08015 -0.158912" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="Component3_1"/>
+  <axis xyz="0.0 1.0 0.0"/>
+</joint>
+
+<joint name="Revolute_4" type="continuous">
+  <origin xyz="0.158912 0.08015 -0.158901" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="Component2_1"/>
+  <axis xyz="-0.0 1.0 0.0"/>
+</joint>
+
+</robot>
